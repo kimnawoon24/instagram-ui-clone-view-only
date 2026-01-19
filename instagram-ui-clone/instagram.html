@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Instagram</title>
+    <script src="https://kit.fontawesome.com/885c05a4c9.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/885c05a4c9.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            $('#profile-name-setting').click(function(){
+                var inputName = prompt('새로운 아이디를 입력하세요');
+                if (inputName != null){
+                    var el = document.getElementById("profile-name");
+                    el.textContent = inputName}
+            })
+        })
+    </script>
+    
+
+    <script>
+
+            document.addEventListener("DOMContentLoaded", 
+            function(e){
+
+            var profileEditButton = document.querySelector("button")
+            var userInfo = document.querySelector("#profile-introduce1")
+            var summary = document.querySelector("#profile-introduce2") 
+            var profileDetail = document.querySelector("#profile-introduce3") 
+            var changing = false
+    
+            profileEditButton.addEventListener("click",
+                function (e) {
+                    if (changing) {
+                        var _userInfo = userInfo.querySelector("input").value
+                        var _summary = summary.querySelector("input").value
+                        var _profileDetail = profileDetail.querySelector("input").value
+    
+                        userInfo.innerHTML = _userInfo
+                        summary.innerHTML = _summary
+    
+                        if (_profileDetail.startsWith("http")){
+                            _profileDetail = "<a href=" + _profileDetail + ">" + _profileDetail + "</a>"
+                        } 
+    
+                        profileDetail.innerHTML = _profileDetail
+                        
+                        e.target.textContent = "프로필 편집"
+                        changing = false
+    
+                    } else {
+                        var _userInfo = userInfo.textContent
+                        var _summary = summary.textContent
+                        var _profileDetail = profileDetail.textContent
+    
+                        userInfo.innerHTML = "<input value=" + _userInfo + "></input>"
+                        summary.innerHTML = "<input value=" + _summary + "></input>"
+                        profileDetail.innerHTML = "<input value=" + _profileDetail + "></input>"
+                        
+                        e.target.textContent = "프로필 편집 완료"
+                        changing  = true
+                    }
+                }
+            )
+    
+            var profile_pic = document.querySelector("#profile_pic .profile-user-img-img")
+            profile_pic.addEventListener("click",
+                function (e){
+                    var input = prompt("이미지 url을 입력해 주세요!")
+                    if (input != null){
+                        profile_pic.setAttribute("src", input)
+                    }
+                }
+            
+            )
+        }
+    )
+
+
+        /*    var profileEditButton = document.querySelector("button")
+            var userInfo = document.querySelector("#profile-introduce1")
+            var summary = document.querySelector("#profile-introduce2") 
+            var profileDetail = document.querySelector("#profile-introduce3") 
+            var changing = false
+    
+            profileEditButton.onclick = function (e) {
+                    if (changing) {
+                        var _userInfo = userInfo.querySelector("input").value
+                        var _summary = summary.querySelector("input").value
+                        var _profileDetail = profileDetail.querySelector("input").value
+    
+                        userInfo.innerHTML = _userInfo
+                        summary.innerHTML = _summary
+    
+                        if (_profileDetail.startsWith("http")){
+                            _profileDetail = "<a href=" + _profileDetail + ">" + _profileDetail + "</a>"
+                        } 
+    
+                        profileDetail.innerHTML = _profileDetail
+                        
+                        e.target.textContent = "프로필 편집"
+                        changing = false
+    
+                    } else {
+                        var _userInfo = userInfo.textContent
+                        var _summary = summary.textContent
+                        var _profileDetail = profileDetail.textContent
+    
+                        userInfo.innerHTML = "<input value=" + _userInfo + "></input>"
+                        summary.innerHTML = "<input value=" + _summary + "></input>"
+                        profileDetail.innerHTML = "<input value=" + _profileDetail + "></input>"
+                        
+                        e.target.textContent = "프로필 편집 완료"
+                        changing  = true
+                    }
+                }
+            
+    
+            var profile_pic = document.querySelector("#profile_pic .profile-user-img-img")
+            profile_pic.addEventListener("click",
+                function (e){
+                    var input = prompt("이미지 url을 입력해 주세요!")
+                    if (input != null){
+                        profile_pic.setAttribute("src", input)
+                    }
+                }
+            
+            )*/
+        
+    </script>
+
+    <style>
+        .icon{
+            display: inline;
+        }
+        .icon i {
+            margin: 0 5px
+        }
+
+
+        .profile-user-img-img{
+            width: 150px;
+            height: 150px;
+            border-radius: 100%;
+            object-fit:cover;
+        }
+
+        #profile{
+            font-size: 35px;
+            display: flex;
+            position: absolute;
+            top: 123px;
+            left: 187px;
+            gap: 1px;
+        }
+        button{
+
+            width: 500px;
+            height: 35px;
+            position: absolute;
+            top: 200px;
+            left: 187px;
+            font-size: 20px;
+            border: 2px solid gray;
+            text-align: center;
+            line-height: 35px;
+        }
+        #profile-introduce1{
+            font-weight: 700;
+        }
+        #profile-introduce1, #profile-introduce2, #profile-introduce3{
+            font-size: 20px;
+        }
+        #highlight1{
+            position: absolute;
+        }
+        #highlight2{
+            position: absolute;
+            left: 130px;
+        }
+        .hightlight-image{
+            width: 90px;
+            height: 90px;
+            border-radius: 100%;
+            object-fit:cover;
+        }
+        #highlight1emoji1{
+            font-size: 25px;
+            position: absolute;
+            left: 35px;
+            top: 490px;
+        }
+        #highlight1emoji2{
+            font-size: 25px;
+            position: absolute;
+            left: 158px;
+            top: 490px;
+        }
+        #hr1{
+            position: relative;
+            top: 120px;
+        }
+        #post{
+            position: absolute;
+            left: 90px;
+            top: 540px;
+            font-weight: 700;
+        }
+
+        #postnumber{
+            position: absolute;
+            left: 95px;
+            top: 560px;
+        }
+
+        #follower{
+            position: absolute;
+            left: 350px;
+            top: 540px;
+            font-weight: 700;
+        }
+
+        #followernumber{
+            position: absolute;
+            left: 350px;
+            top: 560px;
+
+        }
+
+        #following{
+            position: absolute;
+            left: 610px;
+            top: 540px;
+            font-weight: 700;
+        }
+
+        #followingnumber{
+            position: absolute;
+            left: 625px;
+            top: 560px;
+        }
+
+        #hr2{            
+            position: relative;
+            top: 167px;
+            
+        }
+        section {
+            padding: 160px 0 0 0;
+            text-align: center;
+
+        }
+        .sectionul li {
+            display: inline;
+        }
+         .sectionul a {
+            font-size: 15px;
+            color: gray;
+            margin: 0 56px;
+        }
+        .container{
+            display: grid;
+            grid-template-columns: 240px 240px 240px;
+            grid-template-rows: 240px 240px 240px;
+            gap: 10px;
+        }
+        .image-thumbnail{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+
+
+    </style>
+       
+</head>
+<body>
+    <img src = "instagram.png" alt = "로고" width = "200">
+    <input type = "text" value = "🔍검색" style = "text-align: center; font-size: large; height: 30px">
+    
+    <div class="icon">
+
+            <i class="fa-solid fa-house" style = "font-size: 25px"></i>
+            <i class="fa-regular fa-paper-plane" style = "font-size: 25px"></i>
+            <i class="fa-regular fa-compass" style = "font-size: 25px"></i>
+            <i class="fa-regular fa-heart" style = "font-size: 25px"></i>
+    </div>
+
+    <hr>
+
+    <div id = "profile_pic">
+        <img src = "https://pbs.twimg.com/media/Fas4SZDWQAA4SXg?format=jpg&name=small" alt = "profile-user-img" class = "profile-user-img-img">
+    </div>
+
+
+    <div id = "profile">
+        <div id = "profile-name">bumkeyk</div>
+        <div id = "profile-name-setting">⚙️</div>
+    </div>
+    <button>프로필 편집</button>
+    <hr>
+    <div id = "profile-introduce1">KEY</div>
+    <div id = "profile-introduce2">🔑</div>
+    <br>
+    <div id = "profile-introduce3">
+        <a href = "https://youtu.be/UNFk6_to5_0">https://youtu.be/UNFk6_to5_0</a>
+    </div>
+    <br>
+
+    <div id = "highlight1">
+        <img class="hightlight-image" src = "https://preview.redd.it/3twodpta8ig91.jpg?auto=webp&s=c7ea840443371c03b9bfae7b7f66d280416b1b16" >
+    </div>
+    <div id = "highlight2">
+        <img class="hightlight-image" src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgwr1ffxcrLnv1UCIUMmgs3bA8aUkt5gh0GzdM4deBMC-ZPGsMvNfvQQ9COjH7voaUG-w&usqp=CAU" >
+    </div>
+    <div id = "highlight1emoji1">😎</div>
+    <div id = "highlight1emoji2">😍</div>
+
+    <div id = "hr1"><hr></div>
+
+    <div id = "post">게시물</div>
+    <div id = "postnumber">2,868</div>
+    <div id = "follower">팔로워</div>
+    <div id = "followernumber">942.8만</div>
+    <div id = "following">팔로우</div>
+    <div id = "followingnumber">75</div>
+
+    <div id = "hr2"><hr></div>
+
+
+    <section>
+      <nav style="text-align: left;">
+        <ul class="sectionul" style="text-align: left; padding: 0px;">
+          <li><a target="_blank" ><i class="fa-solid fa-table-cells-large fa-2x"></i></a></li>
+          <li><a target="_blank" ><i class="fa-sharp fa-solid fa-film fa-2x"></i></a></li>
+          <li><a target="_blank" ><i class="fa-regular fa-circle-play fa-2x"></i></a></li>
+          <li><a target="_blank" ><i class="fa-regular fa-bookmark fa-2x"></i></a></li>
+          <li><a target="_blank" ><i class="fa-solid fa-user-tag fa-2x"></i></a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <div class="container">
+            <div class="item1">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/Fi3Y1SqWIAAi43f?format=jpg&name=large" >
+            </div>
+            <div class="item2">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/Fiucd91WIAYsE_P?format=jpg&name=large" >
+            </div>
+            <div class="item3">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FiUh3VnXEAA-DgX.jpg" >
+            </div>
+            <div class="item4">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FiUgW_2WYAQXBZq?format=jpg&name=large" >
+            </div>
+            <div class="item5">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FgEHvMMUYAEzMLi?format=jpg&name=large" >
+            </div>
+            <div class="item6">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FgEHqTLVIAMR9YN?format=jpg&name=large" >
+            </div>
+            <div class="item7">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FgEHfypUAAA961_?format=jpg&name=large" >
+            </div>
+            <div class="item8">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/Ff-5VCYVsAAPBlc?format=jpg&name=medium" >
+            </div>
+            <div class="item9">
+                <img class="image-thumbnail" src = "https://pbs.twimg.com/media/FeiwEkgUAAAz3LD?format=jpg&name=large" >
+            </div>
+    </div>
+
+
+
+
+
+    
+    
+
+</body>
+</html>
